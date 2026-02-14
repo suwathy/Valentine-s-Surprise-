@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy V's Day 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#f3dcff,#ead7ff);
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+  text-align:center;
+}
+.section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.card{
+  background:rgba(255,255,255,0.85);
+  padding:30px;
+  border-radius:28px;
+  max-width:420px;
+  width:100%;
+}
+h1{color:#6a1b9a;font-weight:500;}
+#typeText{white-space:pre-line;margin-top:20px;line-height:1.8;color:#4a235a;}
+button{
+  margin:20px;padding:14px 26px;
+  border:none;border-radius:30px;
+  background:#6a1b9a;color:white;
+  font-size:16px;cursor:pointer;
+}
+.spider-img{
+  width:280px;height:380px;object-fit:cover;border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);transition:opacity 1s ease;
+}
+.memory-img img{
+  width:100%;height:auto;object-fit:contain;border-radius:15px;margin-top:20px;
+}
+video{width:100%;height:70vh;object-fit:cover;margin-top:20px;}
+.popup{
+  display:none;position:fixed;top:40%;left:50%;
+  transform:translate(-50%,-50%);background:#4b0082;
+  color:white;padding:20px 30px;border-radius:15px;font-size:18px;z-index:1000;
+}
+.heart{
+  position:absolute;bottom:-30px;opacity:0.3;
+  animation:float 10s linear infinite;pointer-events:none;
+}
+@keyframes float{
+  from{transform:translateY(0) scale(0.6);opacity:0}
+  20%{opacity:0.4}
+  to{transform:translateY(-120vh) scale(1.1);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<!-- Background Audio -->
+<audio id="song" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Page 1 -->
+<div class="section">
+  <div class="card">
+    <h1>Happy V's Day 💜</h1>
+    <div id="typeText"></div>
+    <button onclick="goTo('spider')">Next</button>
+  </div>
+</div>
+
+<!-- Page 2: Spider Slideshow -->
+<div class="section" id="spider">
+  <h1>US❤️🌎</h1>
+  <img id="spiderSlide" class="spider-img" src="Photo1.jpg">
+  <button onclick="goTo('memory')">Next</button>
+</div>
+
+<!-- Page 3: Memory Image -->
+<div class="section" id="memory">
+  <h1>A Special Memory 💕</h1>
+  <div class="memory-img">
+    <img src="memory.jpg">
+  </div>
+  <button onclick="goTo('video1')">Next</button>
+</div>
+
+<!-- Page 4: Video 1 -->
+<div class="section" id="video1">
+  <video id="loveVideo1" controls>
+    <source src="lovevideo1.mp4" type="video/mp4">
+  </video>
+  <button onclick="goTo('video2')">Next</button>
+</div>
+
+<!-- Page 5: Video 2 -->
+<div class="section" id="video2">
+  <video id="loveVideo2" controls>
+    <source src="lovevideo2.mp4" type="video/mp4">
+  </video>
+  <button onclick="goTo('valentine')">Next</button>
+</div>
+
+<!-- Page 6: Valentine -->
+<div class="section" id="valentine">
+  <h1>Will You Be My Valentine? 💖</h1>
+  <button onclick="showLovePopup()">YES 💜</button>
+  <button onclick="moveNo(this)">NO 😜</button>
+</div>
+
+<div id="lovePopup" class="popup">
+  Yayyyy 💜 I love youuuu 😭💖
+</div>
+
+<script>
+const text=`Happiest Valentine's Day ma 💜
+Oru wonderful journey poitu irukku…
+Ungala evlo pudikkum nu solla words illa.
+Enoda azhagu ma nee 😚
+Eppovum nee happy ah irukkanum!
+Naan unna happy ah vachikaren 🫂💗
+Ennaala mudinja alavukku,
+I am so in love with you 🎀🙈!
+My pookie, My butterjam, My cutest cupcake 🧁
+My best friend, My partner and My everything 😭💋💗✨!!
+Namma 4th year ma idhu 🤌🏻💛
+You are my varam 🤌🏻💗!
+Signing off, Mr. Uki's Suwa 🧿💗`;
+
+let i=0;
+function type(){
+ if(i<text.length){
+  document.getElementById("typeText").innerHTML+=text.charAt(i);
+  i++; setTimeout(type,35);
+ }
+}
+type();
+
+/* Navigation */
+function goTo(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+ document.getElementById("song").play();
+}
+
+/* Spider slideshow */
+const spiderImages=["Photo1.jpg","Photo2.jpg","Photo3.jpg","Photo4.jpg"];
+let current=0;
+const spiderSlide=document.getElementById("spiderSlide");
+setInterval(()=>{
+ spiderSlide.style.opacity=0;
+ setTimeout(()=>{
+   current=(current+1)%spiderImages.length;
+   spiderSlide.src=spiderImages[current];
+   spiderSlide.style.opacity=1;
+ },1000);
+},4000);
+
+/* Video audio control */
+const song=document.getElementById("song");
+const videos=document.querySelectorAll("video");
+videos.forEach(video=>{
+ video.addEventListener("play",()=>song.pause());
+ video.addEventListener("pause",()=>song.play());
+ video.addEventListener("ended",()=>song.play());
+});
+
+/* Valentine buttons */
+function moveNo(btn){
+ btn.style.position="absolute";
+ btn.style.left=Math.random()*80+"%";
+ btn.style.top=Math.random()*80+"%";
+}
+function showLovePopup(){
+  document.getElementById("lovePopup").style.display="block";
+  setTimeout(()=>document.getElementById("lovePopup").style.display="none",3000);
+}
+
+/* Floating hearts */
+function heart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="💜";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),12000);
+}
+setInterval(heart,1200);
+</script>
+</body>
+</html>
